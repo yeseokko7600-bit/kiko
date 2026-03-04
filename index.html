@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafeteria Feedback | Student Loop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Main Navigation (Admin Only for now) -->
+        <div id="adminToggle" class="nav-tabs hidden">
+            <div id="tabStudent" class="tab active" onclick="switchView('student')">Student View</div>
+            <div id="tabAdmin" class="tab" onclick="switchView('admin')">Manager Dashboard</div>
+        </div>
+
+        <!-- Feedback UI (Student View) -->
+        <section id="studentView">
+            <header>
+                <div class="logo">
+                    <span>🥗</span> CafeteriaLoop
+                </div>
+                <h1>Today's Feedback</h1>
+                <p>Help us improve your dining experience.</p>
+            </header>
+
+            <div id="feedbackForm" class="card glass">
+                <div class="meal-label">
+                    <p>Current Meal:</p>
+                    <h2 id="currentMealName">Loading...</h2>
+                </div>
+
+                <p>How was your meal today?</p>
+                <div class="rating-group" id="ratingGroup">
+                    <button class="rating-btn" data-value="1">😞</button>
+                    <button class="rating-btn" data-value="2">😐</button>
+                    <button class="rating-btn" data-value="3">😊</button>
+                    <button class="rating-btn" data-value="4">😋</button>
+                    <button class="rating-btn" data-value="5">🤩</button>
+                </div>
+
+                <p>Any specific thoughts?</p>
+                <textarea id="feedbackText" rows="4" placeholder="Tell us what you liked or what could be better..."></textarea>
+
+                <button id="submitBtn" class="btn-primary" onclick="submitFeedback()">Send Feedback</button>
+            </div>
+
+            <!-- Success State -->
+            <div id="successState" class="card glass hidden" style="text-align: center; padding: 3rem 1.5rem;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+                <h2>Thank You!</h2>
+                <p>Your feedback has been sent directly to the cafeteria team. We appreciate your honesty!</p>
+            </div>
+
+            <!-- Already Submitted State -->
+            <div id="alreadySubmittedState" class="card glass hidden" style="text-align: center; padding: 3rem 1.5rem;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">✋</div>
+                <h2>Already Submitted</h2>
+                <p>You've already provided feedback for today's meal. Thanks for staying engaged!</p>
+            </div>
+        </section>
+
+        <!-- Admin UI (Manager View) -->
+        <section id="adminView" class="hidden">
+            <header>
+                <h1>Manager Dashboard</h1>
+                <p>Insights and Menu Management</p>
+            </header>
+
+            <!-- Menu Management -->
+            <div class="card glass">
+                <h2>Set Today's Meal</h2>
+                <p>Update the meal name for students to see.</p>
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                    <textarea id="newMealInput" rows="1" placeholder="e.g. Grilled Chicken with Quinoa" style="margin-top: 0;"></textarea>
+                    <button class="btn-primary" style="margin-top: 0; width: auto; padding: 0 1.5rem;" onclick="updateMenu()">Update</button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="admin-stats">
+                <div class="stat-card glass">
+                    <div class="stat-value" id="statResponses">0</div>
+                    <div class="stat-label">Total Responses</div>
+                </div>
+                <div class="stat-card glass">
+                    <div class="stat-value" id="statAvgRating">0.0</div>
+                    <div class="stat-label">Avg. Rating</div>
+                </div>
+            </div>
+
+            <!-- Feedback Feed -->
+            <div class="card glass">
+                <h2>Live Feedback</h2>
+                <div id="feedbackFeed" class="feedback-list">
+                    <!-- Feedback items injected here -->
+                    <p style="text-align: center; padding: 1rem;">No feedback yet.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
